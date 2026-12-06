@@ -1,0 +1,13 @@
+import PredictiveMemory
+
+#print axioms PredictiveMemory.twoState_fixedRatio
+#print axioms PredictiveMemory.twoState_every_fixed_c
+#print axioms PredictiveMemory.separating_round_plants
+#print axioms PredictiveMemory.collision_for_kernel
+#print axioms PredictiveMemory.exists_delay_kernel
+#print axioms borsukUlam
+#print axioms PredictiveMemory.theoremA_upper
+#print axioms PredictiveMemory.theoremA_of_physical_spheres
+#print axioms PredictiveMemory.physical_short_experiments
+#print axioms PredictiveMemory.theoremA_of_physical_writer
+#print axioms PredictiveMemory.theoremA_proved

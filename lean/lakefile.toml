@@ -1,0 +1,19 @@
+name = "PredictiveMemory"
+version = "0.1.0"
+defaultTargets = ["PredictiveMemory"]
+
+[[require]]
+name = "contmeasurements"
+git = "https://github.com/mario-ullrich/Lean-ContMeasurements.git"
+rev = "afa49740363dce1df96c059d7191791c02ce180e"
+
+# Lake visits the last direct dependency first. Resolve the workspace's
+# mathlib pin before reading the topology package's upstream manifest.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "8f9d9cff6bd728b17a24e163c9402775d9e6a365"
+
+[[lean_lib]]
+name = "PredictiveMemory"
