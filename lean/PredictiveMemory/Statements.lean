@@ -16,9 +16,6 @@ def staticSup (n m : ℕ) (ε : ℝ) : ENat := ⨆ P : Ensemble n m, staticOrder
 
 def onlineSup (n m : ℕ) (ε : ℝ) : ENat := ⨆ P : Ensemble n m, onlineOrder P ε
 
-def conditionalSup (n : ℕ) (ε : ℝ) : ENat :=
-  sSup {r | ∃ P : Ensemble n 1, staticOrder P (ε / 64) ≤ 1 ∧ onlineOrder P ε = r}
-
 def digits (ε : ℝ) : ℝ := Real.log (1 / ε)
 
 def benchmark (n : ℕ) (ε : ℝ) : ℝ :=
@@ -46,15 +43,6 @@ def TheoremA : Prop :=
         LogBetween (onlineSup n m ε) (c * benchmark n ε) (C * benchmark n ε)) ∧
   ∀ n : ℕ, 1 ≤ n → ScalarLower n
 
-/-- Eventual power inequalities at every small positive tolerance, for each
-fixed local dimension and slack η. The cut error inside conditionalSup is ε/64. -/
-def CubicClause : Prop :=
-  ∀ n : ℕ, 8 ≤ n → ∀ η : ℝ, 0 < η →
-    ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ ε : ℝ, 0 < ε → ε < δ →
-      ∃ k : ℕ, conditionalSup n ε = (k : ENat) ∧
-        digits ε ^ ((3 : ℝ) - η) ≤ (k : ℝ) ∧
-        (k : ℝ) ≤ digits ε ^ ((3 : ℝ) + η)
-
 def FiniteOnlineAtLeast {n m : ℕ} (P : Ensemble n m) (ε : ℝ) (d : ℕ) : Prop :=
   ∃ k : ℕ, onlineOrder P ε = (k : ENat) ∧ d ≤ k
 
@@ -64,8 +52,6 @@ def TwoStateClause : Prop :=
     (∀ d, 0 < ε d) ∧ Tendsto ε atTop (𝓝 0) ∧
     (∀ d, FiniteOnlineAtLeast (P d) (ε d) d) ∧
     ∀ c : ℝ, 0 < c → ∀ᶠ d in atTop, staticOrder (P d) (c * ε d) = 1
-
-def TheoremB : Prop := CubicClause ∧ TwoStateClause
 
 /-- Stating least-upper-bound directly avoids any fallback value for an
 unbounded or empty set of observed magnitudes. -/

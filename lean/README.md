@@ -19,7 +19,7 @@ All names are in the namespace `PredictiveMemory`. The statements `TheoremA`, `T
 
 ## What is not proved
 
-- **Theorem B (Cubic memory law).** `Statements.lean` contains `CubicClause`, which states the second sentence of Theorem B, for units with at least eight states. It is a statement only. This project has no proof of it, and nothing else refers to it. The first sentence of Theorem B, the upper bound for every n ≥ 1, is not stated here. `TheoremB` is an earlier grouping of `CubicClause` with the two-state separation. It is not the paper's Theorem B.
+- **Theorem B (Cubic memory law).** It is neither stated nor proved in this project.
 - **The bound (3.6)**, Q₂(ε) ≥ c√L, and the estimate B ≤ exp(C_H m) in Lemma 3.1 on which it rests. `exists_delay_kernel` proves that kernels with an arbitrarily small first moment about H exist. That is the part of Lemma 3.1 which Proposition 1.1 uses.
 - **Proposition A.1** on linear systems.
 - **The proofs in the appendices as they are written.** Lean proves the statements above, in places by a different route. See "How the proof goes" below.
@@ -109,6 +109,8 @@ Do not run `lake update`. It would replace the pinned versions of the libraries.
 The Lean code was written with OpenAI Codex on 4 December 2026. A separate Codex review, which had not written the definitions, translated `Model.lean` and `Statements.lean` back into mathematics and compared them clause by clause with the paper. Its record is [AUDIT.md](AUDIT.md).
 
 On 5 December 2026 the checks above were repeated independently with Anthropic Claude. Everything outside Mathlib was recompiled from source: the 160 modules of this project and the three Borsuk–Ulam modules. The axiom report was identical to `AXIOMS.txt`, and `leanchecker` accepted all 163 modules. The sources contain no `sorry`, no added axiom and no `native_decide`. Claude also compared `Model.lean` and `Statements.lean` with Sections 1 and 2 of the paper and found that they agree.
+
+On 6 December 2026 three definitions were removed from `Statements.lean`: `conditionalSup`, `CubicClause` and `TheoremB`. They stated an earlier form of Theorem B without proof, and nothing used them. One comment was corrected. The project was then rebuilt with the official Lean 4.28.0 release, checked against its published SHA-256, and the axiom report was again identical to `AXIOMS.txt`. The `leanchecker` run was not repeated after this change.
 
 The proofs themselves, about 16,600 lines, are checked by Lean's kernel. They have not been reviewed line by line. The README of the Borsuk–Ulam library says that its Lean proofs were produced with AI assistance. The same kernel and axiom checks cover them.
 

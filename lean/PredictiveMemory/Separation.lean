@@ -71,8 +71,8 @@ theorem separating_round_plants : HasRoundPlants := by
 32nd of that same peak. -/
 theorem twoState_fixedRatio : FixedRatioClause := fixedRatio_of_roundPlants separating_round_plants
 
-/-- The two-state clause of Theorem B, with one sequence before every fixed
-positive rescaling of the handoff tolerance. -/
+/-- The two-state separation, Proposition 1.1 of the paper, with one sequence
+before every fixed positive rescaling of the handoff tolerance. -/
 theorem twoState_every_fixed_c : TwoStateClause := twoState_of_roundPlants separating_round_plants
 
 end PredictiveMemory
