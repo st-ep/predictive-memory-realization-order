@@ -62,4 +62,29 @@ def FixedRatioClause : Prop :=
   ∀ d : ℕ, ∃ (P : Ensemble 2 1) (ρ : ℝ), 0 < ρ ∧ IsPeak P ρ ∧
     staticOrder P (ρ / 2048) = 1 ∧ FiniteOnlineAtLeast P (ρ / 32) d
 
+/-- `Q_n(ε)`: the largest online order at error `ε` among one-input populations
+for which one number suffices at every handoff at error `ε/64`. -/
+def conditionalSup (n : ℕ) (ε : ℝ) : ENat :=
+  sSup {r | ∃ P : Ensemble n 1, staticOrder P (ε / 64) ≤ 1 ∧ onlineOrder P ε = r}
+
+/-- First sentence of Theorem B. For every `n ≥ 1` and every `η > 0`, at every
+sufficiently small `ε` the supremum `Q_n(ε)` is finite and at most `L^(3+η)`. -/
+def CubicUpper : Prop :=
+  ∀ n : ℕ, 1 ≤ n → ∀ η : ℝ, 0 < η →
+    ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ ε : ℝ, 0 < ε → ε < δ →
+      ∃ k : ℕ, conditionalSup n ε = (k : ENat) ∧
+        (k : ℝ) ≤ digits ε ^ ((3 : ℝ) + η)
+
+/-- Second sentence of Theorem B. For every `n ≥ 8` and every `η > 0`, at every
+sufficiently small `ε` the supremum `Q_n(ε)` is finite and lies between
+`L^(3-η)` and `L^(3+η)`. -/
+def CubicSharp : Prop :=
+  ∀ n : ℕ, 8 ≤ n → ∀ η : ℝ, 0 < η →
+    ∃ δ : ℝ, 0 < δ ∧ δ < 1 ∧ ∀ ε : ℝ, 0 < ε → ε < δ →
+      ∃ k : ℕ, conditionalSup n ε = (k : ENat) ∧
+        digits ε ^ ((3 : ℝ) - η) ≤ (k : ℝ) ∧
+        (k : ℝ) ≤ digits ε ^ ((3 : ℝ) + η)
+
+def TheoremB : Prop := CubicUpper ∧ CubicSharp
+
 end PredictiveMemory

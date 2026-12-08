@@ -2,6 +2,8 @@
 
 > **Note added 6 December 2026.** This review was written on 4 December 2026 against the manuscript of that date. Its text is unchanged, except that links to lines of the manuscript source, which have since moved, are replaced by references to sections and statements. The manuscript has since changed its vocabulary: a plant is now a population, a control an input, a history a past, a cut a handoff time, a code or message the list handed over, the static order the handoff order, and a predictor a simulator. What this review calls the two-state clause of Theorem B is now Proposition 1.1. Theorem B is now the cubic law alone. The definitions `conditionalSup`, `CubicClause` and `TheoremB`, which item 7 and the row "Cubic clause" below describe, were removed from `Statements.lean` on 6 December 2026. They were unproved and unused, and they no longer matched the paper's Theorem B. The current map from the paper to the Lean names is in [README.md](README.md).
 
+> **Note added 7 December 2026.** New definitions `conditionalSup`, `CubicUpper`, `CubicSharp` and `TheoremB` were added to `Statements.lean` on 7 December 2026. They state the paper's current Theorem B and are reviewed in the section "Theorem B on 7 December 2026" below. Item 7 and the row "Cubic clause" still describe the definitions that were removed on 6 December. In the new section, two links to the manuscript source are replaced by references to the statement and the section, and exponents that were written with raised letters are written with `^`. Its last subsection records a separate check made with Anthropic Claude.
+
 I reviewed the declarations as a reader separate from their author. The first pass below follows the code to its mathematical meaning. The second compares that reading with the active manuscript. This audit is a source review. Build and proof status belong to the project build report.
 
 ## Reading the Lean declarations
@@ -66,3 +68,102 @@ For every antipodal pair, the reader obtains one common future and one elapsed t
 The index count grows as k raised to the **physical** unit dimension n. The signal exponent grows as k raised to 2n + 1. For each sufficiently small positive real ε the floor construction picks an admissible index and proves a strict signal margin. Consequently the lower estimate holds throughout a punctured interval, including between neighboring construction tolerances, with exponent n/(2n+1). The case n = 1 uses zero transverse coordinates. Increasing m adds zero actuator fields while retaining the physical scalar experiment. In the scalar clause, one plant P is selected at the given ε, and the online estimate follows on that very plant from the handoff lower bound and the online-to-handoff comparison. The upper register bound is independent of every finite ensemble at fixed n, m and ε. Each logarithm of a worst-case order has an explicitly finite witness. I found no discrepancy in the quantifiers, normalization or conclusion of the unrestricted theorem. [Indexed physical family](PredictiveMemory/LowerFamilyRate.lean) · [Every sufficiently small tolerance](PredictiveMemory/LowerScale.lean) · [One plant for both orders](PredictiveMemory/TheoremAAssembly.lean) · Manuscript: Theorem A.
 
 I also ran the pinned compiler on the final theorem source with its actual imported writer and reader proofs, followed immediately by `#print axioms PredictiveMemory.theoremA_proved`. The full transitive list was `[propext, Classical.choice, Quot.sound]`.
+
+## Theorem B on 7 December 2026
+
+### Independent statement review of Theorem B
+
+A second Codex agent read the new definitions in `Statements.lean` and the existing model back into mathematics, then compared them with Theorem B and Section 2. For n ≥ 1 and each real η > 0, choose δ(n,η) in (0,1). Every ε in (0,δ) has finite Qₙ(ε) ≤ log(1/ε)^(3+η). For n ≥ 8 the interval can be chosen so the same finite Q also satisfies log(1/ε)^(3−η) ≤ Q. This includes η ≥ 3. A bound along a subsequence would fail the quantifier on ε. A threshold chosen after seeing a population would fail the uniform upper bound. The lower example may change with ε. [Lean statement](PredictiveMemory/Statements.lean) · Manuscript: Theorem B.
+
+The supremum ranges over one-input finite populations with positive weights summing to one. A plant with a constant decoder qualifies when its absolute error is at most ε/64. Requiring equality to one would discard it. Eligibility tests the handoff at ε/64 while the member of the supremum is the online order at ε. `CubicSharp` uses a single equality to a natural cast in ENat for both comparisons. Infinity cannot satisfy that equality. The bound on the whole supremum uses a common finite floor for all individual dimension budgets. [Model](PredictiveMemory/Model.lean) · [Supremum proof](PredictiveMemory/CubicBounds.lean)
+
+Handoff encoders are L¹-continuous separately at each fixed cut. One decoder works on the union of attainable messages over all cuts. Its arguments are the message, a future and the elapsed time. Its continuity requirement is in the message at each fixed future and time. A predictor has an autonomous jointly locally Lipschitz field and continuous state readout, and its trajectory satisfies the integral equation for every measurable input. The proved predictor includes one clock in its state dimension. This agrees with the manuscript. [Lean model](PredictiveMemory/Model.lean) · Manuscript: Section 2.
+
+### Construction map
+
+| Manuscript claim | Lean result and proof route |
+| --- | --- |
+| Appendix G, a curve of pasts | A finite net of reachable joint endpoints is padded on the left by silence to a common age. Complex solutions on overlapping chords give an observable holomorphic on a tube of radius depending only on the state dimension. The finite tests and chord nodes work simultaneously for every future and observation time. [Chord cover](PredictiveMemory/BUpperChord.lean) · [Complex continuation](PredictiveMemory/BUpperChordHolomorphy.lean) · [Positive moment decoder](PredictiveMemory/BUpperChordDecoder.lean) |
+| Appendices G–H, measurable cell expansion and transfers | The positive-duration pulse rule uses a finite signed sum. The true and coarse corrections use separate labelled lists. Their variation contains one factor of the cell volume and one of the pulse mass. Group projection and decoding charge that variation once over its entire later suffix. [Physical pulse rule](PredictiveMemory/BUpperMeasuredWords.lean) · [Cell comparison](PredictiveMemory/BUpperCellComparison.lean) · [Group projection](PredictiveMemory/BUpperGroupProjection.lean) |
+| Appendix I, handoff at every cut | The short-window integral estimates multiply the individual label widths. For late times they compare the two actual rates under the same future, including its instantaneous input in both terminal factors. The exponential restart estimate holds for all measurable inputs. The encoder sends the output at the cut of a fixed realization of the score. The affine decoder combines this message with the known score on the future from rest. Exact simulation gives continuity in the past, and the coefficient of the message gives continuity of the decoder. [All-cut estimate](PredictiveMemory/CubicAllCuts.lean) · [Message and decoder](PredictiveMemory/CubicHandoffBudget.lean) |
+| Appendix I, prepared experiment and physical separation | A common clock aligns the genuine write histories and their following read. The proof bounds the off-diagonal contributions and obtains a strict gain for every sequence of bank parameters. Borsuk–Ulam then selects a sequence for each undersized simulator. Both resulting histories carry the same read after the collision and are observed at the same time. The passage to the physical mean subtracts two uniform approximation errors and proves a gap strictly greater than twice the simulator tolerance. [Bank gain](PredictiveMemory/BExperimentBankMeasured.lean) · [Selection for a simulator](PredictiveMemory/BExperimentBankOrders.lean) · [Physical gap](PredictiveMemory/CubicPhysicalExperiment.lean) · [Tolerance arithmetic](PredictiveMemory/CubicScoreBounds.lean) |
+| Appendix I, holds and returns | The two return tests come from actual visits of the address trajectory, with the initial rest state included. Both use the same pole and attenuation rule. Its two filters run through holds and the entire gap. The finite table is selected before the input and both spans. The estimates charge Fourier truncation, interpolation in the pole, replacement of the source, attenuation and the final signed insertions. Their sum is at most exp(−N^α) on both spans of length at most N². [Geometry](PredictiveMemory/BPhysicalRootDetector.lean) · [Finite table](PredictiveMemory/BPhysicalReturnTables.lean) · [Cutoffs and costs](PredictiveMemory/CubicReturnSelection.lean) |
+| Appendix I, spatial approximation and integration | Each use of a parent marker or bridge has the same integration variable as in the original score. The two lane velocities are 0.04 and 0.05. The span comparison covers the short pass, missed endpoints and long returns, with envelope N^(−A) exp(−(Δw+Δr)/2). The two unordered internal boxes and four ordered endpoint integrations give an error uniform in the observation time. [Spatial polynomials](PredictiveMemory/CubicPhysicalFactors.lean) · [Pointwise comparison](PredictiveMemory/CubicPhysicalComparison.lean) · [Integration](PredictiveMemory/BExperimentPhysicalIntegration.lean) |
+| Appendix I, eight-state realization | The positive population is chosen before the input or observation. Its scaled output approximates the packed score to N^(−B) for any fixed B>0 and the logarithm of its divisor is at most C N log N. [Standalone theorem](PredictiveMemory/CubicPackedLower.lean) · [Mixture](PredictiveMemory/CubicPhysicalMixture.lean) · [Divisor bound](PredictiveMemory/CubicWireNormalization.lean) |
+| Passage from the eight-state experiment to every tolerance and dimension | Consecutive values of C N log N bracket log(1/ε). Multiplying the readout of the selected population by ε/εₙ transfers both absolute tolerances exactly. Padding by independent decaying coordinates preserves its output and Euclidean contraction. The resulting plant is fixed before testing any candidate simulator. [Tolerance selection](PredictiveMemory/CubicIndex.lean) · [Readout scaling](PredictiveMemory/ReadoutScaling.lean) · [State padding](PredictiveMemory/StatePadding.lean) |
+
+### Independent review of the conditional upper bound
+
+The review followed the concrete recorder from its fixed initial state and jointly locally Lipschitz field through the physical readout. It uses one evolving clock. The three banks contain 6B²·4^q coarse word registers, 6BD·4^q detailed word and prestart registers, and 12BD permanent signed moment registers. Every clock wire, library lookup, quadrature rule and bank weight is a function of the current finite state or fixed law. Only the current single-channel input enters the online field. The error threshold and count are chosen before the population. Lookup radii and gains can depend on the plant and its tolerance. [Register indexing](PredictiveMemory/BUpperRegisterLayout.lean) · [Actual field](PredictiveMemory/BUpperWordPredictor.lean) · [Parameter choice](PredictiveMemory/BUpperTunedWindow.lean)
+
+The unique cell that begins at time zero receives the moment vector of the fixed rest history. Every positive-start cell receives a normalized average of its own feedback on [a−2r,a]. The strict earlier-time hypothesis controls the integrand and the endpoint has zero measure. A detailed slot is erased before its next use. Each signed permanent group row tracks its source during the group and is then held. An unused future group contributes a zero-duration correction. The same erase gain bounds residuals for all rows, inputs and reuse cycles. [Startup and averaging](PredictiveMemory/BUpperSlotCyclesSample.lean) · [Actual observations](PredictiveMemory/BUpperCellTrajectory.lean) · [Summary at observation](PredictiveMemory/BUpperStoredTarget.lean) · [Uniform erase gain](PredictiveMemory/BUpperSlotCyclesGain.lean)
+
+Every observed cell, including the last partial cell, advances the true history by its clipped duration. Positive mixtures transport existing discrepancies without amplification. The telescope charges one physical correction per cell and one compression per group, with cost at most 12δ times that group's variation plus 2σ. Changing the initial history affects the baseline alone. Startup has zero initial mismatch. Each later window with positive readout weight has age at least H/2 and incurs a restart error at most 160√n exp(−H/4). With H = 8L and δ = ε/64, the accumulated cell and transfer charge and the restart charge are each at most δ/8. The convex blend is within δ/2. Continuity excludes a first bad time, and the query set contains a zero-duration observation giving the present physical output. [Chronology](PredictiveMemory/BUpperScheduleChronology.lean) · [Error telescope](PredictiveMemory/BUpperScheduleAccuracy.lean) · [Predictor](PredictiveMemory/BUpperRealPredictor.lean) · [First-error argument](PredictiveMemory/BUpperBudget.lean) · [Present output](PredictiveMemory/BUpperTestCertificate.lean)
+
+### Independent eight-state review and proof differences
+
+An agent independent of the eight-state assembly followed the law from its finite signed rows through the observable mean. Coordinates 0–1 give the addresses, 2–3 are the persistent return filters, and 4–7 perform the ordered insertions. The second and fourth insertions use the instantaneous control. Only register 7 enters the readout. The drift and output vanish at rest. The complex tube bound is 20. Invariance and the Euclidean contraction exp(−(t−s)/2) hold for arbitrary finite-horizon solutions of the measurable integral equation. The return modulation uses at most half the available normalized tube bound. The internal insertions fit in the other half. [Installed laws](PredictiveMemory/CubicInstalledRow.lean) · [Contractivity and trajectories](PredictiveMemory/BPhysicalUnit.lean) · [Ordered integral identity](PredictiveMemory/CubicPhysicalOrderedRow.lean)
+
+The four insertions contribute the fixed factor σ⁴ with σ=1/8192. The coefficient estimate includes both spatial factors, both finite-difference expansions, all four rate choices and the return table. For a reindexed family of J≥1 atoms with W=Σ|cᵢ|, the weight of atom i is (|cᵢ|+1/J)/(1+W). The readout multiplier cᵢ/(|cᵢ|+1/J) has modulus at most one. This includes zero coefficients. Summation of the actual normalized outputs gives the signed sum divided by (1+W)/σ⁴. The bound log(1+W)−4 log σ≤C N log N is uniform over the size of the finite mixture. The independent review also checked that the filter and attenuation interpolation multiply the errors by their outer absolute masses. [Population normalization](PredictiveMemory/BPhysical.lean) · [Mixture identity and mass](PredictiveMemory/CubicPhysicalMixture.lean) · [Uniform approximation](PredictiveMemory/CubicPackedLower.lean)
+
+For the lower exponent the chosen widths have a closed geometric formula and a small fixed slack. The time delay is a centered cosine average raised to the fourth power, with H=256N log(3/2). A binomial polynomial supplies the smoothing kernel with rates in [1,2] and absolute coefficient mass at most 9ᵐ. [Exponent choices](PredictiveMemory/CubicExponents.lean) · [Delay](PredictiveMemory/BExperimentDelay.lean) · [Smoothing](PredictiveMemory/BExperimentSmoothing.lean)
+
+The spatial phase polynomials use a localized Taylor expansion and bounded windows. The return approximation truncates the inner Gevrey source before interpolating the joint write/read integral. Its error bound charges the total word frequency. One fixed rule samples the rate, attenuation and signed factors over both spans. [Phase degree and error](PredictiveMemory/BPhysicalPhaseRate.lean) · [Phase growth and coefficients](PredictiveMemory/BPhysicalPhaseGrowth.lean) · [Return table](PredictiveMemory/BPhysicalReturnTables.lean)
+
+In the upper register budget, fixing η first allows a fixed integer q. The constants in the dimension bound then depend on n and q and are chosen before the population. [Upper budget](PredictiveMemory/BUpperBudget.lean)
+
+Codex agents wrote the formalization and performed separate reviews of the statement, the upper assembly and the eight-state realization. The public declaration combines the resulting unconditional upper and lower bounds. [Final assembly](PredictiveMemory/TheoremB.lean) · [Public import](PredictiveMemory.lean)
+
+### Verification of the partial formalization
+
+On 7 December 2026, `lake build` succeeded with the pinned Lean 4.28.0 toolchain in both the working tree and a clean copy. The clean copy began with empty project and Borsuk–Ulam build directories. It compiled all 200 project modules and the three imported Borsuk–Ulam modules from source. Mathlib and its other pinned dependencies used their installed build artifacts. The clean build reported 3556 jobs and produced no warnings. The source files and dependency configuration in the two directories agreed byte for byte.
+
+`lake env lean AxiomAudit.lean` reported exactly `[propext, Classical.choice, Quot.sound]` for all 43 audited declarations. Its output matched `AXIOMS.txt` byte for byte under `cmp`. The report included `theoremB_of_feedback_cells_and_score_family`. Its type takes `Cubic.FeedbackCellEstimate` and `CubicExperiment.ScoreFamily` as arguments. At that stage, the unconditional declaration had yet to be added. [Historical assembly](PredictiveMemory/TheoremBProgress.lean)
+
+The standalone replay accepted all 200 project modules. A separate replay accepted the three Borsuk–Ulam modules. Both commands below exited with status zero and empty output. The default-worker replay was stopped after its peak footprint reached 44.6 GB on a 16 GB machine. The two-worker replay ran to completion on the same compiled files.
+
+```sh
+export LEAN_NUM_THREADS=2
+lake env leanchecker
+lake env leanchecker BasicResults
+```
+
+### Verification of the full theorem
+
+On 7 December 2026, the pinned Lean 4.28.0 toolchain built the final public import in the working tree and a fresh build directory. The clean copy started with empty project and Borsuk–Ulam build directories and used the installed Mathlib artifacts. All 498 project modules and the three Borsuk–Ulam modules compiled from source. The Lean sources, audit file, toolchain file, Lake configuration and manifest in the two copies agreed byte for byte. The installed Git revisions of all ten dependencies matched the manifest. The clean build completed 3881 Lake jobs and printed 45 warnings concerning unused arguments and proof tactics.
+
+The build and axiom commands were run from the Lean package directory with the pinned binaries on PATH.
+
+```sh
+export LEAN_NUM_THREADS=2
+lake build
+lake env lean AxiomAudit.lean
+```
+
+Both axiom runs agreed byte for byte with the captured report. All 58 audited declarations have the same three transitive axioms. A separate type check and axiom query printed the following. [Report](AXIOMS.txt) · [Axiom audit](AxiomAudit.lean)
+
+```text
+PredictiveMemory.theoremB_proved : PredictiveMemory.TheoremB
+'PredictiveMemory.theoremB_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The standalone checker replayed every compiled module under `PredictiveMemory`. A separate invocation replayed the three imported `BasicResults` modules. Both commands below exited with status 0 and empty output. A scan of all project Lean sources found zero occurrences of `sorry`, `admit`, `axiom` or `native_decide`.
+
+```sh
+export LEAN_NUM_THREADS=2
+lake env leanchecker
+lake env leanchecker BasicResults
+```
+
+### Independent check with Anthropic Claude
+
+On 7 December 2026, at the author's request, Claude checked the final sources in a separate copy, without relying on the records above. The copy shared only the installed library folder.
+
+- `lake build` compiled all 498 project modules from source: 3881 jobs, no errors, 45 linter warnings and no warning about `sorry`.
+- `lake env lean AxiomAudit.lean` reproduced `AXIOMS.txt` byte for byte. Lean printed `PredictiveMemory.theoremB_proved : PredictiveMemory.TheoremB`. It is a theorem without arguments.
+- `LEAN_NUM_THREADS=2 lake env leanchecker --verbose PredictiveMemory` accepted all 498 modules in 27 minutes, and `lake env leanchecker BasicResults` accepted the three Borsuk–Ulam modules. As a control, a theorem `0 = 1` added under `debug.skipKernelTC` compiled and reported no axioms, and `leanchecker` rejected it.
+- The loaded environment has no axiom outside Lean's core library and no opaque project constant. The sources contain no `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `implemented_by` or `opaque`, and no metaprogramming apart from two local tactic macros in `BExperimentCyclePulses.lean`.
+- A script followed every constant in the type `TheoremB` through definitions and structures. The statement depends on 57 project constants, all in `Model.lean` and `Statements.lean`. `Model.lean` is unchanged from the version published on 6 December 2026.
+- Claude compared those two files with Theorem B and Section 2 of the paper and found that they agree. It also wrote the two sentences of Theorem B in Lean directly from the paper, without `conditionalSup` or `digits`, and derived both from `theoremB_proved`.
+
+This check covers what is proved. It did not review the proofs line by line, and it does not compare the Lean proof with the proofs in the paper's appendices.

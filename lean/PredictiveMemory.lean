@@ -1,3 +1,5 @@
 import PredictiveMemory.InputMetric
 import PredictiveMemory.Separation
 import PredictiveMemory.TheoremA
+import PredictiveMemory.TheoremBProgress
+import PredictiveMemory.TheoremB
