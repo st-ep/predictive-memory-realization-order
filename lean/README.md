@@ -4,9 +4,16 @@ This folder formalizes results from
 
 > Stepan Tretiakov, *A Cubic Memory Law for Dynamical Systems* (2026).
 
-Lean is a proof assistant. It accepts a proof only when every step follows from the definitions and from results already proved. The proofs here start from the definitions of Section 2 of the paper, which are written out in [Model.lean](PredictiveMemory/Model.lean).
+Lean is a proof assistant. The proofs here start from the population definitions in the 7 December manuscript, written out in [Model.lean](PredictiveMemory/Model.lean).
 
 ## What is proved
+
+The theorem names, numbering and appendix references throughout this
+guide refer to the 7 December population manuscript. The revised
+Theorems A and B have written proofs for the broader output class.
+Their sharpness proofs use explicit populations. The formal development
+also retains the earlier fixed-dimensional upper bounds and the two-state
+separation. Formalizing the two broader laws remains open.
 
 | In the paper | Lean theorem | File |
 | --- | --- | --- |
