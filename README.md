@@ -2,7 +2,7 @@
 
 **Stepan Tretiakov** · Preprint · 13 December 2026
 
-[Read the paper (36 pages)](predictive_memory.pdf) · [Download the LaTeX source](arxiv_source.zip)
+[Read the paper (32 pages)](predictive_memory.pdf) · [Download the LaTeX source](arxiv_source.zip)
 
 Suppose an observer who knows the entire input history can send a continuous message of $k$ real numbers that works for every future input. How many state coordinates does a simulator need if it must update its predictions as the input arrives?
 
